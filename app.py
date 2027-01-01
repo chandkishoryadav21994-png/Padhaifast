@@ -128,13 +128,14 @@ def call_gemini(student_class, board, language, topic):
     except Exception as e:
         return None, f"Data format karne mein dikkat aayi: {str(e)}", 500
 
-
 HTML_PAGE = r"""<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PadhaiFast ⚡ — 10-Sec Exam Revision & MCQ Tool</title>
+  <meta name="google-site-verification" content="2Gi4qmJfFJlxtf_3qs425n4wwzDpzwtizVxIfrQHEQ8" />
+
   <style>
     :root {
       --primary: #4F46E5;
