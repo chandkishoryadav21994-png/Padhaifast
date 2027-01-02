@@ -83,15 +83,18 @@ def call_gemini(student_class, board, language, topic):
         '      "options": ["Option A", "Option B", "Option C", "Option D"],\n'
         '      "answer": 0,\n'
         '      "explanation": "1-line reason why this option is correct"\n'
-        "    }\n"
+        "            "    }\n"
         "  ]\n"
         "}\n\n"
         "Rules:\n"
-        "- Give 4 to 6 items in formulas (for History/Bio/Languages, give key dates, definitions, or rules).\n"
-        "- Give exactly 5 items in questions.\n"
-        "- Give exactly 5 items in mcqs with integer answer index (0, 1, 2, or 3).\n"
-        "- Keep everything accurate, simple, and exam-focused."
+        "- Give 4 short items in summary (1 line each).\n"
+        "- Give 3 items in formulas (short, 1 line each).\n"
+        "- Give 3 items in questions (answer in 1-2 short sentences).\n"
+        "- Give 3 items in mcqs with integer answer index (0, 1, 2, or 3).\n"
+        "- Keep everything very short, crisp, and exam-focused."
     )
+
+
 
     payload = json.dumps({
         "model": MODEL_NAME,
