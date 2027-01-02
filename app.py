@@ -123,7 +123,8 @@ def call_gemini(student_class, board, language, topic):
     try:
         raw_text = extract_text_from_response(resp_data)
         if not raw_text:
-            return None, "AI se khali jawab aaya. Ek baar aur try karo.", 502
+            debug_info = str(resp_data)[:250]
+            return None, f"AI se khali jawab aaya. Debug: {debug_info}", 502
         pack = parse_json_output(raw_text)
         return pack, None, 200
     except Exception as e:
