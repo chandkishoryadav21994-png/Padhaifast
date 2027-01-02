@@ -773,6 +773,46 @@ HTML_PAGE = r"""<!DOCTYPE html>
     }
   }
 </script>
+<!-- PadhaiFast: Daily Streak & WhatsApp Challenge Widget -->
+<div id="pf-growth-bar" style="position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;background:#111827;color:#fff;padding:10px 14px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,0.3);z-index:9999;font-family:system-ui,sans-serif;font-size:14px;">
+  <span id="pf-streak" style="font-weight:700;white-space:nowrap;">🔥 Day 1</span>
+  <button id="pf-wa-btn" style="background:#25D366;color:#fff;border:none;padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer;font-size:13px;white-space:nowrap;">
+    Challenge Dost 📲
+  </button>
+</div>
+
+<script>
+(function () {
+  // 1. Daily Streak (LocalStorage - bina database ke kaam karega)
+  const today = new Date().toISOString().slice(0, 10);
+  const lastDate = localStorage.getItem("pf_last_visit");
+  let streak = parseInt(localStorage.getItem("pf_streak") || "0", 10);
+
+  if (lastDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    streak = (lastDate === yesterday) ? streak + 1 : 1;
+    localStorage.setItem("pf_last_visit", today);
+    localStorage.setItem("pf_streak", String(streak));
+  }
+
+  const streakEl = document.getElementById("pf-streak");
+  if (streakEl) {
+    streakEl.textContent = "🔥 " + streak + (streak === 1 ? " Day" : " Days");
+  }
+
+  // 2. WhatsApp Challenge Button
+  const waBtn = document.getElementById("pf-wa-btn");
+  if (waBtn) {
+    waBtn.addEventListener("click", function () {
+      const siteUrl = window.location.origin;
+      const msg = "Maine PadhaiFast par " + streak + " day streak bana li hai! 🔥\nKya tum mujhse zyada score kar sakte ho? Abhi try karo:\n" + siteUrl;
+      const waUrl = "https://wa.me/?text=" + encodeURIComponent(msg);
+      window.open(waUrl, "_blank");
+    });
+  }
+})();
+</script>
+
 </body>
 </html>
 """
